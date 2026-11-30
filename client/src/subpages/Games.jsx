@@ -8,8 +8,17 @@ import { URL } from "../config";
 const Games = () => {
   const [list, setList] = useState([]);
   const [message, setMessage] = useState("Hot");
+  const [arrayID, setArrayID] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [filter, setFilter] = useState({
+    time: [30, 60],
+    complexity: [0, 2],
+    players: 1,
+  });
+  const handleFilterChange = (key, value) => {
+    setFilter((prev) => ({ ...prev, [key]: value }));
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -35,7 +44,7 @@ const Games = () => {
     return () => controller.abort();
   }, []);
 
-  async function findFiltered() {
+  async function searchGames() {
     try {
       const response = await axios.get(`${URL}/games/${id}`);
       setList(response.data.data);
@@ -56,7 +65,7 @@ const Games = () => {
         <input type="text" placeholder="Provide name or choose filters"></input>
         <button>Search</button>
       </form>
-      <FilterPanel />
+      <FilterPanel handleFilterChange={handleFilterChange} filter={filter} />
       <section>
         <h2>{message}</h2>
         <GamesGrid list={list} />

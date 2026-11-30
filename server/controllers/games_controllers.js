@@ -69,7 +69,7 @@ class Game {
     }
   }
 
-  async getFiltered(req, res) {
+  async searchGames(req, res) {
     let {
       playTimeLow,
       playTimeHigh,
