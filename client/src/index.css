@@ -171,3 +171,12 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+.single-game-container {
+  display: grid;
+}
+
+.single-game-container img {
+  width: 300px;
+  height: auto;
+}
