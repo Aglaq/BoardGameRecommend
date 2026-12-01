@@ -47,8 +47,28 @@ const Games = () => {
 
   const handleSearch = (event) => {
     event.preventDefault();
-    searchGames();
+    if (name.trim()) {
+      searchByName();
+    } else {
+      searchGames();
+    }
   };
+  async function searchByName() {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await axios.get(`${URL}/games/name`, {
+        params: { query: name.trim() },
+      });
+      setList(response.data?.data ?? []);
+      setMessage(`Results for "${name.trim()}"`);
+    } catch (err) {
+      console.error(err);
+      setError("Couldn't load games.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function searchGames() {
     setLoading(true);
@@ -95,5 +115,4 @@ const Games = () => {
     </>
   );
 };
-
 export default Games;

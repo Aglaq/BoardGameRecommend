@@ -71,6 +71,64 @@ class Game {
     }
   }
 
+  async searchByName(req, res) {
+    try {
+      const query = String(req.query.query ?? "").trim();
+      if (!query) {
+        return res.status(400).json({ ok: false, message: "Missing query" });
+      }
+
+      const searchResponse = await fetch(
+        API_URL + `/search?query=${encodeURIComponent(query)}&type=boardgame`,
+        { headers: { Authorization: `Bearer ${authorization_token}` } },
+      );
+      const parsed = parser.parse(await searchResponse.text());
+      const foundIds = (parsed.items?.item ?? []).map((i) => Number(i.id));
+
+      if (foundIds.length === 0) {
+        return res.status(200).json({ ok: true, data: [] });
+      }
+
+      const ranked = await Games.find({
+        bgg_id: { $in: foundIds },
+        rank: { $ne: null },
+      })
+        .select("bgg_id")
+        .sort({ rank: 1 })
+        .limit(20)
+        .lean();
+
+      if (ranked.length === 0) {
+        return res.status(200).json({ ok: true, data: [] });
+      }
+
+      const ids = ranked.map((g) => g.bgg_id);
+
+      const data = await fetch(API_URL + `/thing?id=${ids.join(",")}`, {
+        headers: { Authorization: `Bearer ${authorization_token}` },
+      });
+      const result = parser.parse(await data.text());
+      const items = result.items?.item ?? [];
+
+      const games = items.map((g) => ({
+        title: g.name[0].value,
+        year: g.yearpublished?.value,
+        miniature: g.thumbnail,
+        id: g.id,
+      }));
+
+      const order = ids.map(String);
+      games.sort(
+        (a, b) => order.indexOf(String(a.id)) - order.indexOf(String(b.id)),
+      );
+
+      res.status(200).json({ ok: true, data: games });
+    } catch (error) {
+      console.log(error);
+      res.status(500).json({ ok: false, message: error.message });
+    }
+  }
+
   async searchGames(req, res) {
     try {
       const complexityLow = parseFloat(req.body.complexityLow);
