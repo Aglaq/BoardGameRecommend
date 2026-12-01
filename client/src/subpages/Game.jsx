@@ -7,7 +7,6 @@ import { Link } from "react-router";
 const Game = () => {
   const [game, setGame] = useState([]);
   const { id } = useParams();
-  console.log(game);
 
   useEffect(() => {
     const controller = new AbortController();

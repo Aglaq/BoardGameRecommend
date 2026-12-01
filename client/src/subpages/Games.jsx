@@ -8,9 +8,9 @@ import { URL } from "../config";
 const Games = () => {
   const [list, setList] = useState([]);
   const [message, setMessage] = useState("Hot");
-  const [arrayID, setArrayID] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [name, setName] = useState("");
   const [filter, setFilter] = useState({
     time: [30, 60],
     complexity: [0, 2],
@@ -28,8 +28,9 @@ const Games = () => {
         const response = await axios.get(`${URL}/games/hot`, {
           signal: controller.signal,
         });
-        console.log("first item:", response.data?.data?.[0]);
+        // console.log("first item:", response.data?.data?.[0]);
         setList(response.data?.data ?? []);
+        setMessage("Hot Games");
       } catch (err) {
         if (!axios.isCancel(err)) {
           console.error(err);
@@ -44,31 +45,52 @@ const Games = () => {
     return () => controller.abort();
   }, []);
 
+  const handleSearch = (event) => {
+    event.preventDefault();
+    searchGames();
+  };
+
   async function searchGames() {
+    setLoading(true);
+    setError(null);
     try {
-      const response = await axios.get(`${URL}/games/${id}`);
-      setList(response.data.data);
-    } catch (error) {
-      console.log(error);
+      const response = await axios.post(`${URL}/games/search`, {
+        playTimeLow: filter.time[0],
+        playTimeHigh: filter.time[1],
+        complexityLow: filter.complexity[0],
+        complexityHigh: filter.complexity[1],
+        numberOfPlayers: filter.players,
+      });
+      setList(response.data?.data ?? []);
+      setMessage("Result");
+    } catch (err) {
+      console.error(err);
+      setError("Couldn't load games.");
+    } finally {
+      setLoading(false);
     }
   }
-
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
 
   return (
     <>
       <div className="img-container">
         <img src={logo} alt="Scorpion Logo" width={200} height={200} />
       </div>
-      <form>
-        <input type="text" placeholder="Provide name or choose filters"></input>
-        <button>Search</button>
+      <form onSubmit={handleSearch}>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          type="text"
+          placeholder="Provide name"
+        ></input>
+        <button type="submit">Search</button>
       </form>
       <FilterPanel handleFilterChange={handleFilterChange} filter={filter} />
       <section>
         <h2>{message}</h2>
-        <GamesGrid list={list} />
+        {loading && <p>Loading...</p>}
+        {error && <p>{error}</p>}
+        {!loading && !error && <GamesGrid list={list} />}
       </section>
     </>
   );

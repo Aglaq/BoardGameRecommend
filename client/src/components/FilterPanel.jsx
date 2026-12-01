@@ -22,7 +22,7 @@ function FilterPanel({ handleFilterChange, filter }) {
               getAriaLabel={() => "Time"}
               getAriaValueText={timeText}
               value={filter.time}
-              onChange={handleFilterChange}
+              onChange={(event, newTime) => handleFilterChange("time", newTime)}
               valueLabelDisplay="auto"
               min={30}
               max={300}
@@ -35,7 +35,9 @@ function FilterPanel({ handleFilterChange, filter }) {
               getAriaLabel={() => "Difficulty"}
               getAriaValueText={complexityText}
               value={filter.complexity}
-              onChange={handleFilterChange}
+              onChange={(event, newComplexity) =>
+                handleFilterChange("complexity", newComplexity)
+              }
               valueLabelDisplay="auto"
               min={0}
               max={5}
@@ -47,8 +49,10 @@ function FilterPanel({ handleFilterChange, filter }) {
             <Slider
               getAriaLabel={() => "Number of players"}
               getAriaValueText={playersNumberText}
-              value={filter.playersNumber}
-              onChange={handleFilterChange}
+              value={filter.players}
+              onChange={(event, newPlayers) =>
+                handleFilterChange("players", newPlayers)
+              }
               min={1}
               max={10}
               step={1}
