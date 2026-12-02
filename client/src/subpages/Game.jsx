@@ -41,11 +41,11 @@ const Game = () => {
           <p>{game.description}</p>
           <div>
             <p>
-              Number of Players {game.minplayers} - {game.maxplayers}
+              Number of Players {game.minplayers}-{game.maxplayers}
             </p>
             <p>Average gametime {game.time}</p>
             <p>Minimal recommended age {game.minage}</p>
-            <p>Complexity {game.complexity}</p>
+            <p>Complexity {(1 * game.complexity).toFixed(2)}/5</p>
           </div>
         </div>
       </section>

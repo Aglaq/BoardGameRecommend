@@ -2,6 +2,9 @@ const authorization_token = process.env.API_KEY;
 const API_URL = "https://boardgamegeek.com/xmlapi2";
 const { XMLParser } = require("fast-xml-parser");
 const Games = require("../models/games_models.js");
+const he = require("he");
+
+he.decode("&mdash; &amp; &quot;"); // → "— & \""
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -25,7 +28,7 @@ class Game {
       const filtered = result.items.item[0];
       const cat_array = filtered.link.map((cat) => cat.value);
       const final_data = {
-        title: filtered.name[0].value,
+        title: he.decode(filtered.name[0].value || ""),
         year: filtered.yearpublished?.value,
         minplayers: filtered.minplayers.value,
         maxplayers: filtered.maxplayers.value,
@@ -35,7 +38,8 @@ class Game {
         rank: filtered.statistics.ratings.ranks.rank[0]?.value,
         image: filtered.image,
         miniature: filtered.thumbnail,
-        description: filtered.description,
+        description: he.decode(filtered.description || ""),
+        complexity: filtered.statistics.ratings.averageweight.value,
         categories: cat_array,
       };
       // res.json({ data: result.items.item });
@@ -57,7 +61,7 @@ class Game {
       let hot_games = [];
       for (let i = 0; i < 12; i++) {
         let element = {
-          title: games[i].name[0].value,
+          title: he.decode(games[i].name[0].value || ""),
           year: games[i].yearpublished?.value,
           miniature: games[i].thumbnail.value,
           id: games[i].id,
@@ -111,7 +115,7 @@ class Game {
       const items = result.items?.item ?? [];
 
       const games = items.map((g) => ({
-        title: g.name[0].value,
+        title: he.decode(g.name[0].value || ""),
         year: g.yearpublished?.value,
         miniature: g.thumbnail,
         id: g.id,
@@ -183,7 +187,7 @@ class Game {
       let filtered_games = [];
       for (let i = 0; i < filtered.length; i++) {
         let element = {
-          title: filtered[i].name[0].value,
+          title: he.decode(filtered[i].name[0].value || ""),
           year: filtered[i].yearpublished?.value,
           miniature: filtered[i].thumbnail,
           id: filtered[i].id,

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import logo from "../assets/react.svg";
+import logo from "../assets/scorpion.svg";
 import FilterPanel from "../components/FilterPanel.jsx";
 import GamesGrid from "../components/GamesGrid.jsx";
 import axios from "axios";

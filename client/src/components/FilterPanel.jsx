@@ -11,7 +11,7 @@ function FilterPanel({ handleFilterChange, filter }) {
   return (
     <div className="filter">
       <button onClick={() => setIsExpanded(!isExpanded)}>
-        {isExpanded ? "Hide Filters" : "Show Filters"}
+        {isExpanded ? "Hide" : "Advanced"}
       </button>
 
       {isExpanded && (
