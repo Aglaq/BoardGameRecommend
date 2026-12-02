@@ -50,6 +50,19 @@ class Game {
     }
   }
 
+  async getRandomGame(req, res) {
+    try {
+      const [random_game] = await Games.aggregate([
+        { $match: { rank: { $ne: null } } },
+        { $sample: { size: 1 } },
+      ]);
+      res.json({ ok: true, data: { id: random_game.bgg_id } });
+    } catch {
+      console.log(error);
+      res.status(500).json({ ok: false, message: error.message });
+    }
+  }
+
   async getHot(req, res) {
     try {
       const response = await fetch(API_URL + "/hotness", {

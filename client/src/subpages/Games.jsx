@@ -53,6 +53,7 @@ const Games = () => {
       searchGames();
     }
   };
+
   async function searchByName() {
     setLoading(true);
     setError(null);
