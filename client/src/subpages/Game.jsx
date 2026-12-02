@@ -44,15 +44,25 @@ const Game = () => {
             </p>
             <p>Average gametime {game.time}</p>
             <p>Minimal recommended age {game.minage}</p>
-            <p>Complexity {(1 * game.complexity).toFixed(2)}/5</p>
+            <p>Difficulty {(1 * game.complexity).toFixed(2)}/5</p>
           </div>
         </div>
       </section>
-      <ul>
-        <li>Link to BGG</li>
-        <li>Link to Amazon</li>
-        <li>Check availability on GBA</li>
-      </ul>
+      <a
+        href={`https://boardgamegeek.com/boardgame/${id}/xxx/marketplace/geekmarket`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Check BGG Market for this game
+      </a>
+      <a
+        href={`https://www.amazon.es/s?k=${encodeURIComponent(`${game.title} board game`)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Check on Amazon
+      </a>
+      <a>Check availability on GBA</a>
     </main>
   );
 };
