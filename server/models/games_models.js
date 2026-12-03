@@ -16,6 +16,8 @@ const gameSchema = new mongoose.Schema({
   isExpansion: { type: Boolean, default: false },
   complexity: { type: Number },
   categories: { type: [String], default: [] },
+  text: { type: String },
+  embedding: { type: [Number], select: false, default: undefined },
 });
 
 gameSchema.index({ minplayers: 1, maxplayers: 1 });

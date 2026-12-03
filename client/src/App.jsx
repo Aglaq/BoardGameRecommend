@@ -14,6 +14,7 @@ import * as jose from "jose";
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(null);
   const [user, setUser] = useState(null);
+  console.log(user);
   const [token, setToken] = useState(JSON.parse(localStorage.getItem("token")));
 
   useEffect(() => {
@@ -35,10 +36,10 @@ function App() {
 
   const login = (token) => {
     let decodedToken = jose.decodeJwt(token);
-    console.log(decodedToken);
     // composing a user object based on what data we included in our token (login controller - jwt.sign() first argument)
     let user = {
       email: decodedToken.userEmail,
+      id: decodedToken.userId,
     };
     localStorage.setItem("token", JSON.stringify(token));
     setIsLoggedIn(true);

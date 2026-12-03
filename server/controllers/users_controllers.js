@@ -51,9 +51,14 @@ const login = async (req, res) => {
     if (!user) return res.json({ ok: false, message: "Invalid user provided" });
     const match = await argon2.verify(user.password, password);
     if (match) {
-      const token = jwt.sign({ userEmail: user.email }, jwt_secret, {
-        expiresIn: "1h",
-      }); //{expiresIn:'365d'}
+      const token = jwt.sign(
+        { userEmail: user.email, userId: user._id },
+        jwt_secret,
+        {
+          expiresIn: "1h",
+        },
+      ); //{expiresIn:'365d'}
+
       res.json({ ok: true, message: "welcome back", token, user });
     } else return res.json({ ok: false, message: "Invalid data provided" });
   } catch (error) {
