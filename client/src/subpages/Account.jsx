@@ -1,11 +1,38 @@
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { URL } from "../config";
+import axios from "axios";
+import GamesGrid from "../components/GamesGrid.jsx";
 
 const Account = (props) => {
+  const [list, setList] = useState([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function showFavourite() {
+      try {
+        const response = await axios.get(`${URL}/favourites`, {
+          signal: controller.signal,
+        });
+        setList(response.data?.data ?? []);
+      } catch (err) {
+        if (!axios.isCancel(err)) {
+          console.error(err);
+          setError("Couldn't load games.");
+        }
+      }
+    }
+
+    showFavourite();
+    return () => controller.abort();
+  }, []);
 
   return (
     <>
       <h1>Account Page</h1>
+      <GamesGrid list={list} />
       <button
         onClick={() => {
           props.logout();

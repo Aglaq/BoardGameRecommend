@@ -30,7 +30,7 @@ const Game = () => {
   return (
     <main>
       <section className="single-game-container">
-        <Link to="/">← Back</Link>
+        {/* <Link to="/">← Back</Link> */}
         <img src={game.image} alt={game.title} />
         <div>
           <div>
