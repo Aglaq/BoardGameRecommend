@@ -3,17 +3,17 @@ import axios from "axios";
 import { URL } from "../config";
 import { useNavigate, NavLink } from "react-router";
 import * as jose from "jose";
+import { useAuth } from "../context/AuthContext.jsx";
 
-const Login = (props) => {
+const Login = () => {
+  const { login } = useAuth();
   const [form, setValues] = useState({
     email: "",
     password: "",
   });
 
   const navigate = useNavigate();
-
   const [message, setMessage] = useState("");
-
   const handleChange = (e) => {
     setValues({ ...form, [e.target.name]: e.target.value });
   };
@@ -35,7 +35,7 @@ const Login = (props) => {
           decodedToken.userEmail,
         );
         setTimeout(() => {
-          props.login(response.data.token, response.data.user);
+          login(response.data.token, response.data.user);
           navigate("/account");
         }, 2000);
       }

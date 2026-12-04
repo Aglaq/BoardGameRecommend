@@ -1,6 +1,8 @@
 import { NavLink } from "react-router";
+import { useAuth } from "../context/AuthContext.jsx";
 
-const Navbar = ({ isLoggedIn }) => {
+const Navbar = () => {
+  const { isLoggedIn } = useAuth();
   return (
     <div className="navbar">
       <NavLink

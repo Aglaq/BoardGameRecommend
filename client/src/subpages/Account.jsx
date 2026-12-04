@@ -3,10 +3,12 @@ import { useNavigate } from "react-router";
 import { URL } from "../config";
 import axios from "axios";
 import GamesGrid from "../components/GamesGrid.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
-const Account = (props) => {
+const Account = () => {
   const [list, setList] = useState([]);
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -35,7 +37,7 @@ const Account = (props) => {
       <GamesGrid list={list} />
       <button
         onClick={() => {
-          props.logout();
+          logout();
           navigate("/");
         }}
       >

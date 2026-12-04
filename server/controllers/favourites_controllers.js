@@ -84,4 +84,31 @@ const listFavourites = async (req, res) => {
   }
 };
 
-module.exports = { addFavourite, removeFavourite, listFavourites };
+const listFavouritesId = async (req, res) => {
+  const userId = getUserId(req);
+  try {
+    const favs = await Favourites.find({ user_id: userId })
+      .select("game_id")
+      .lean();
+    const games = await Games.find({
+      bgg_id: { $in: favs.map((f) => f.game_id) },
+    })
+      .select("bgg_id")
+      .lean();
+
+    const list = games.map((g) => ({
+      id: g.bgg_id,
+    }));
+    res.json({ ok: true, data: list });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ ok: false, message: error.message });
+  }
+};
+
+module.exports = {
+  addFavourite,
+  removeFavourite,
+  listFavourites,
+  listFavouritesId,
+};
