@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams } from "react-router";
 import { URL } from "../config";
-import { Link } from "react-router";
+import FavouriteButton from "../components/FavouriteButton.jsx";
 
 const Game = () => {
   const [game, setGame] = useState([]);
@@ -30,8 +30,8 @@ const Game = () => {
   return (
     <main>
       <section className="single-game-container">
-        {/* <Link to="/">← Back</Link> */}
         <img src={game.image} alt={game.title} />
+        <FavouriteButton id={id} />
         <div>
           <div>
             <p>{game.title}</p>

@@ -1,7 +1,7 @@
 const authorization_token = process.env.API_KEY;
 const API_URL = "https://boardgamegeek.com/xmlapi2";
 const { XMLParser } = require("fast-xml-parser");
-const Games = require("../models/games_models.js");
+
 const he = require("he");
 
 he.decode("&mdash; &amp; &quot;"); // → "— & \""
