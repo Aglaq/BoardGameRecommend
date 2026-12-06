@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import logo from "../assets/scorpion.svg";
+import logoDark from "../assets/scorpion-dark.svg";
 import FilterPanel from "../components/FilterPanel.jsx";
 import GamesGrid from "../components/GamesGrid.jsx";
 import axios from "axios";
@@ -95,7 +96,20 @@ const Games = () => {
   return (
     <>
       <div className="img-container">
-        <img src={logo} alt="Scorpion Logo" width={200} height={200} />
+        <img
+          className="logo-for-dark"
+          src={logo}
+          alt="Scorpion Logo"
+          width={200}
+          height={200}
+        />
+        <img
+          className="logo-for-light"
+          src={logoDark}
+          alt="Scorpion Logo"
+          width={200}
+          height={200}
+        />
       </div>
       <form onSubmit={handleSearch}>
         <input

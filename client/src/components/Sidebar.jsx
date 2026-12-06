@@ -1,4 +1,5 @@
 import BGG_logo from "../assets/BGG.svg";
+import BGG_logo_dark from "../assets/BGG-dark.svg";
 import { useNavigate } from "react-router";
 import axios from "axios";
 import { URL } from "../config";
@@ -24,12 +25,25 @@ const Sidebar = ({ isLoggedIn }) => {
             Feeling lucky? - Random Game
           </button>
         </li>
-        <li>Map of nearby board game places</li>
+        <li>Map of nearby board game places (WiP)</li>
         <li>{isLoggedIn === true && <>Map of nearby board game places</>}</li>
       </ul>
       <div>
         <p>Powered by:</p>
-        <img src={BGG_logo} alt="BGG Logo" width={200} height={200} />
+        <img
+          className="logo-for-dark"
+          src={BGG_logo}
+          alt="BGG Logo"
+          width={200}
+          height={200}
+        />
+        <img
+          className="logo-for-light"
+          src={BGG_logo_dark}
+          alt="BGG Logo"
+          width={200}
+          height={200}
+        />
       </div>
     </section>
   );

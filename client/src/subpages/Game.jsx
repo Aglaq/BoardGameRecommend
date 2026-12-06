@@ -30,21 +30,37 @@ const Game = () => {
   return (
     <main>
       <section className="single-game-container">
-        <img src={game.image} alt={game.title} />
-        <FavouriteButton id={id} />
-        <div>
-          <div>
-            <p>{game.title}</p>
-            <p>{game.year}</p>
+        <div className="game-cover">
+          <img src={game.image} alt={game.title} />
+          <FavouriteButton id={id} />
+        </div>
+        <div className="game-info">
+          <div className="game-box">
+            <h1 className="game-title">{game.title}</h1>
+            <p className="game-year">{game.year}</p>
           </div>
-          <p>{game.description}</p>
-          <div>
-            <p>
-              Number of Players {game.minplayers}-{game.maxplayers}
-            </p>
-            <p>Average gametime {game.time}</p>
-            <p>Minimal recommended age {game.minage}</p>
-            <p>Difficulty {(1 * game.complexity).toFixed(2)}/5</p>
+          <p className="game-box game-description">{game.description}</p>
+          <div className="game-stats">
+            <div className="game-box game-stat">
+              <span className="stat-label">Players</span>
+              <span className="stat-value">
+                {game.minplayers}-{game.maxplayers}
+              </span>
+            </div>
+            <div className="game-box game-stat">
+              <span className="stat-label">Average gametime</span>
+              <span className="stat-value">{game.time} min</span>
+            </div>
+            <div className="game-box game-stat">
+              <span className="stat-label">Minimal age</span>
+              <span className="stat-value">{game.minage}+</span>
+            </div>
+            <div className="game-box game-stat">
+              <span className="stat-label">Difficulty</span>
+              <span className="stat-value">
+                {game.complexity ? (1 * game.complexity).toFixed(2) : "-"}/5
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -62,7 +78,6 @@ const Game = () => {
       >
         Check on Amazon
       </a>
-      <a>Check availability on GBA</a>
     </main>
   );
 };
