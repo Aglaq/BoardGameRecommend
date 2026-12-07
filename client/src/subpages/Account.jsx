@@ -22,7 +22,6 @@ const Account = () => {
       } catch (err) {
         if (!axios.isCancel(err)) {
           console.error(err);
-          setError("Couldn't load games.");
         }
       }
     }

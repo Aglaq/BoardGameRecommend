@@ -1,7 +1,8 @@
 const express = require("express");
 const app = express();
-const port = process.env.port || 3040;
 require("dotenv").config();
+const port = process.env.port || 3040;
+
 //================ Enabling express to use body of the request ================================
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());

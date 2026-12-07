@@ -58,7 +58,7 @@ class Game {
         { $sample: { size: 1 } },
       ]);
       res.json({ ok: true, data: { id: random_game.bgg_id } });
-    } catch {
+    } catch (error) {
       console.log(error);
       res.status(500).json({ ok: false, message: error.message });
     }

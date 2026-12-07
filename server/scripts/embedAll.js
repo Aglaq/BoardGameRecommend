@@ -2,7 +2,7 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const Games = require("../models/games_models.js");
 const { buildText } = require("./embeddingText.js");
-const { getEmbeddings } = require("./embeding_controllers.js");
+const { getEmbeddings } = require("./embedding_controllers.js");
 
 const LIMIT = 2000;
 

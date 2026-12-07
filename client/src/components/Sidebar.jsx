@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import axios from "axios";
 import { URL } from "../config";
 
-const Sidebar = ({ isLoggedIn }) => {
+const Sidebar = () => {
   const navigate = useNavigate();
 
   async function handleRandom() {
@@ -26,7 +26,6 @@ const Sidebar = ({ isLoggedIn }) => {
           </button>
         </li>
         <li>Map of nearby board game places (WiP)</li>
-        <li>{isLoggedIn === true && <>Map of nearby board game places</>}</li>
       </ul>
       <div>
         <p>Powered by:</p>

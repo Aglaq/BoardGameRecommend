@@ -51,10 +51,10 @@ const Register = (props) => {
         <input name="email" />
 
         <label>Password</label>
-        <input name="password" />
+        <input type="password" name="password" />
 
         <label>Repeat password</label>
-        <input name="password2" />
+        <input type="password" name="password2" />
 
         <button>Sign Up</button>
         <div className="message">
