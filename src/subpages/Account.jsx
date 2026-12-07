@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { URL } from "../config";
+import { URL } from "../config.js";
 import axios from "axios";
 import GamesGrid from "../components/GamesGrid.jsx";
 import { useAuth } from "../context/AuthContext.jsx";

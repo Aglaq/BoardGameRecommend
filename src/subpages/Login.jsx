@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { URL } from "../config";
+import { URL } from "../config.js";
 import { useNavigate, NavLink } from "react-router";
 import * as jose from "jose";
 import { useAuth } from "../context/AuthContext.jsx";

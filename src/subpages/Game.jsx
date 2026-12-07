@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams } from "react-router";
-import { URL } from "../config";
+import { URL } from "../config.js";
 import FavouriteButton from "../components/FavouriteButton.jsx";
 
 const Game = () => {

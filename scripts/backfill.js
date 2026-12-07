@@ -1,7 +1,7 @@
 const path = require("path");
 const he = require("he");
 const mongoose = require("mongoose");
-const Game = require("../models/games_models");
+const Game = require("../api/models/games_models");
 const { XMLParser } = require("fast-xml-parser");
 
 require("dotenv").config({

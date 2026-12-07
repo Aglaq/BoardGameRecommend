@@ -2,7 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const mongoose = require("mongoose");
-const Game = require("../models/games_models");
+const Game = require("../api/models/games_models");
 const { parse } = require("csv-parse/sync");
 
 require("dotenv").config({

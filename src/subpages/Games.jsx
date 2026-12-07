@@ -4,7 +4,7 @@ import logoDark from "../assets/scorpion-dark.svg";
 import FilterPanel from "../components/FilterPanel.jsx";
 import GamesGrid from "../components/GamesGrid.jsx";
 import axios from "axios";
-import { URL } from "../config";
+import { URL } from "../config.js";
 
 const Games = () => {
   const [list, setList] = useState([]);

@@ -1,5 +1,5 @@
 const router = require("express").Router();
-const controller = require("../controllers/favourites_controllers.js");
+const controller = require("../../api/controllers/favourites_controllers.js");
 
 router.get("/", controller.listFavourites);
 router.get("/ids", controller.listFavouritesId);

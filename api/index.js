@@ -26,9 +26,23 @@ async function connecting() {
 connecting();
 
 // =============== ROUTES ==============================
-app.use("/users", require("./routes/users_routes"));
-app.use("/games", require("./routes/games_routes"));
-app.use("/favourites", require("./routes/favourites_routes"));
+app.use("/api/users", require("./routes/users_routes"));
+app.use("/api/games", require("./routes/games_routes"));
+app.use("/api/favourites", require("./routes/favourites_routes"));
 // app.use("/import", require("./controllers/games_to_DB"));
 // =============== START SERVER =====================
-app.listen(port, () => console.log(`server listening on port ${port}`));
+// Export the Express API to be available for the serverless function handler
+module.exports = app;
+
+// And for development only start the server if we're not in a serverless environment
+// This will only happen locally in development mode
+if (process.env.NODE_ENV !== "production") {
+  // Serve static files from the dist directory
+  app.use(express.static("dist"));
+  // Serve index.html for all other requests
+  app.get("/{*splat}", (req, res) => {
+    res.sendFile(__dirname + "/dist/index.html");
+  });
+  // Start the server
+  app.listen(port, () => console.log("🚀 Listening on port: " + port + " 🚀"));
+}
