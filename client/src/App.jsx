@@ -7,12 +7,14 @@ import Account from "./subpages/Account.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Sidebar from "./components/Sidebar.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
+import ScrollToTop from "./components/ScrollToTop.jsx";
 
 function App() {
   const { isLoggedIn } = useAuth();
   return (
     <>
       <Router>
+        <ScrollToTop />
         <Navbar />
         <div id="main">
           <div className="mainpart">

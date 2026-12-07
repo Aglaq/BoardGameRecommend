@@ -57,7 +57,7 @@ const Login = () => {
         <label>Email</label>
         <input name="email" />
         <label>Password</label>
-        <input name="password" />
+        <input type="password" name="password" />
         <button>Log In</button>
         <div className="message">
           <h4>{message}</h4>
