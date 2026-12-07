@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const favouritesSchema = new mongoose.Schema({
   user_id: { type: mongoose.Schema.Types.ObjectId, required: true },
@@ -7,4 +7,4 @@ const favouritesSchema = new mongoose.Schema({
 
 favouritesSchema.index({ user_id: 1, game_id: 1 }, { unique: true });
 
-module.exports = mongoose.model("favourites", favouritesSchema);
+export default mongoose.model("favourites", favouritesSchema);

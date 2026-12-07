@@ -1,7 +1,7 @@
-const Games = require("../models/games_models.js");
-const Favourites = require("../models/favourites_models.js");
+import Games from "../models/games_models.js";
+import Favourites from "../models/favourites_models.js";
 const getBggId = (req) => parseInt(req.params.id);
-const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken";
 const jwt_secret = process.env.JWT_SECRET;
 
 const getUserId = (req) => {
@@ -98,7 +98,7 @@ const listFavouritesId = async (req, res) => {
   }
 };
 
-module.exports = {
+export default {
   addFavourite,
   removeFavourite,
   listFavourites,

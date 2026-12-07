@@ -1,9 +1,9 @@
 const authorization_token = process.env.API_KEY;
 const API_URL = "https://boardgamegeek.com/xmlapi2";
-const { XMLParser } = require("fast-xml-parser");
-const Games = require("../models/games_models.js");
+import { XMLParser } from "fast-xml-parser";
+import Games from "../models/games_models.js";
 
-const he = require("he");
+import * as he from "he";
 
 he.decode("&mdash; &amp; &quot;"); // → "— & \""
 
@@ -221,4 +221,5 @@ class Game {
   }
 }
 
-module.exports = new Game();
+const gameController = new Game();
+export default gameController;

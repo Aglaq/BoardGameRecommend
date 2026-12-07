@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const gameSchema = new mongoose.Schema({
   bgg_id: { type: Number, unique: true },
@@ -23,4 +23,4 @@ const gameSchema = new mongoose.Schema({
 gameSchema.index({ minplayers: 1, maxplayers: 1 });
 gameSchema.index({ rank: 1 });
 
-module.exports = mongoose.model("Game", gameSchema);
+export default mongoose.model("Game", gameSchema);

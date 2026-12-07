@@ -1,8 +1,9 @@
-const router = require("express").Router();
-const controller = require("../../api/controllers/users_controllers");
+import { Router } from "express";
+const router = Router();
+import controller from "../controllers/users_controllers.js";
 
 router.post("/register", controller.register);
 router.post("/login", controller.login);
 router.post("/verify_token", controller.verify_token);
 
-module.exports = router;
+export default router;
