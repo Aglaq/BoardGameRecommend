@@ -1,6 +1,6 @@
 import BGG_logo from "../assets/BGG.svg";
 import BGG_logo_dark from "../assets/BGG-dark.svg";
-import { useNavigate } from "react-router";
+import { useNavigate, NavLink } from "react-router";
 import axios from "axios";
 import { URL } from "../config";
 
@@ -25,7 +25,9 @@ const Sidebar = () => {
             Feeling lucky? - Random Game
           </button>
         </li>
-        <li>Map of nearby board game places (WiP)</li>
+        <li>
+          <NavLink to="/map">Nearby board game places</NavLink>
+        </li>
       </ul>
       <div>
         <p>Powered by:</p>

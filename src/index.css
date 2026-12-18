@@ -570,3 +570,12 @@ main > a {
     font-size: 34px;
   }
 }
+
+.map-box {
+  height: 500px;
+  margin: 16px auto;
+  max-width: 900px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}

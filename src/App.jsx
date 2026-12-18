@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router";
 import Game from "./subpages/Game.jsx";
 import Games from "./subpages/Games.jsx";
 import Login from "./subpages/Login.jsx";
+import NearbyMap from "./subpages/NearbyMap.jsx";
 import Register from "./subpages/Register.jsx";
 import Account from "./subpages/Account.jsx";
 import Navbar from "./components/Navbar.jsx";
@@ -34,6 +35,16 @@ function App() {
                 element={!isLoggedIn ? <Navigate to="/" /> : <Account />}
               />
               <Route path="/games/:id" element={<Game />} />
+              <Route
+                path="/map"
+                element={
+                  isLoggedIn === null ? null : isLoggedIn ? (
+                    <NearbyMap />
+                  ) : (
+                    <Navigate to="/login" />
+                  )
+                }
+              />
             </Routes>
           </div>
           <Sidebar />

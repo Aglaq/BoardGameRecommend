@@ -1,6 +1,7 @@
+import "dotenv/config";
 import express from "express";
 const app = express();
-import "dotenv/config";
+
 const port = process.env.port || 3040;
 
 //================ Enabling express to use body of the request ================================
@@ -31,9 +32,7 @@ async function connecting() {
     await mongoose.connect(process.env.MONGO);
     console.log("Connected to the DB");
   } catch (error) {
-    console.log(
-      "ERROR: Seems like your DB is not running, please start it up !!!",
-    );
+    console.log("ERROR: could not connect to the DB:", error.message);
   }
 }
 connecting();

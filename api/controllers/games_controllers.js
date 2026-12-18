@@ -65,6 +65,11 @@ class Game {
   }
 
   async getHot(req, res) {
+    console.log(
+      "token loaded:",
+      Boolean(process.env.API_KEY),
+      Boolean(authorization_token),
+    );
     try {
       const response = await fetch(API_URL + "/hotness", {
         headers: { Authorization: `Bearer ${authorization_token}` },
